@@ -1,0 +1,57 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "detail": "gcc -O2 增量编译，出 bin\\main.exe",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}\\build_gcc.ps1"
+            ],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "build-debug",
+            "detail": "gcc -g -O0，出 bin\\main_dbg.exe（给 gdb 用）",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}\\build_gcc.ps1",
+                "-Debug"
+            ],
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "run",
+            "detail": "编译并启动章节浏览器",
+            "type": "shell",
+            "command": "${workspaceFolder}\\bin\\main.exe",
+            "dependsOn": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "selftest",
+            "detail": "跑自检（179 例 / 50 章 / 源码屏）",
+            "type": "shell",
+            "command": "${workspaceFolder}\\bin\\main.exe",
+            "args": ["selftest"],
+            "dependsOn": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "regen-index",
+            "detail": "重新扫 lvgl\\examples 生成章节表 + 内嵌源码表",
+            "type": "shell",
+            "command": "py",
+            "args": ["${workspaceFolder}\\tools\\gen_learn_index.py"],
+            "problemMatcher": []
+        }
+    ]
+}

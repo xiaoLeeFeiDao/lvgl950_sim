@@ -1,0 +1,19 @@
+{
+    "configurations": [
+        {
+            "name": "Windows-gcc (mingw64)",
+            "compileCommands": "${workspaceFolder}/compile_commands.json",
+            "compilerPath": "gcc.exe",
+            "intelliSenseMode": "windows-gcc-x64",
+            "cStandard": "gnu11",
+            "defines": ["LV_CONF_INCLUDE_SIMPLE"],
+            "includePath": [
+                "${workspaceFolder}",
+                "${workspaceFolder}/lvgl",
+                "${workspaceFolder}/learn",
+                "${workspaceFolder}/SDL2/include"
+            ]
+        }
+    ],
+    "version": 4
+}

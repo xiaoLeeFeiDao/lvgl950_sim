@@ -1,0 +1,16 @@
+{
+    "clangd.arguments": [
+        "--compile-commands-dir=${workspaceFolder}",
+        "--background-index",
+        "--header-insertion=never"
+    ],
+    "files.associations": {
+        "*.h": "c",
+        "lv_conf.h": "c"
+    },
+    "search.exclude": {
+        "**/build": true,
+        "**/bin": true,
+        "**/lvgl": false
+    }
+}

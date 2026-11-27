@@ -1,0 +1,31 @@
+# ===== 编译产物 =====
+build/
+bin/
+out/
+.cache/
+compile_commands.json
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.dll
+*.lib
+*.a
+*.exp
+
+# ===== 第三方依赖（不进仓库，见 README「从零搭」一节）=====
+lvgl/
+SDL2/
+
+# ===== 字体（从 C:\Windows\Fonts 拷）=====
+assets/simhei.ttf
+*.ttf
+
+# ===== 运行期产物 / 实验残留 =====
+crash_*.txt
+dwell*.txt
+gdb_*.txt
+*.log
+*.bmp
+*.png.tmp

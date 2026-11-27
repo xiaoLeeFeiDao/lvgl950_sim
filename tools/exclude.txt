@@ -1,0 +1,8 @@
+# 链接时报 undefined 的示例：它们的定义被文件内层 #if 关掉了（当前 lv_conf 编不出来）
+lv_example_canvas_10
+lv_example_canvas_4
+lv_example_observer_3
+lv_example_observer_4
+lv_example_scale_10
+lv_example_scale_11
+lv_example_scroll_5
